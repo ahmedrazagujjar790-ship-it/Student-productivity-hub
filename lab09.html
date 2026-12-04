@@ -1,0 +1,1531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyFlow | Student Productivity Hub</title>
+
+<style>
+:root {
+    --bg: #f4f5fb;
+    --card: #ffffff;
+    --text: #20243a;
+    --muted: #777d91;
+    --primary: #7057e8;
+    --border: #e8e8f0;
+}
+
+body.dark {
+    --bg: #171827;
+    --card: #24263a;
+    --text: #f5f5ff;
+    --muted: #a7a9bd;
+    --border: #373950;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s, color .3s;
+    min-height: 100vh;
+}
+
+header {
+    background: var(--card);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.theme-btn {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #7057e8, #a276ef);
+    color: white;
+    border-radius: 18px;
+    padding: 35px;
+    margin-bottom: 28px;
+    animation: appear .7s ease;
+}
+
+.hero h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    opacity: .9;
+    line-height: 1.6;
+}
+
+.date {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.section-title {
+    margin: 28px 0 16px;
+    font-size: 21px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #00000010;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: var(--primary);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #7057e820;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--bg);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    animation: appear .3s ease;
+}
+
+.task-info {
+    overflow-wrap: anywhere;
+}
+
+.task-info small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.task.completed .task-info strong {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.done-btn {
+    background: #dcfce7;
+    color: #168044;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #d12d42;
+}
+
+.progress {
+    height: 12px;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #7057e8, #a276ef);
+    transition: width .5s;
+}
+
+#progressText {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#message {
+    color: #e05252;
+    font-size: 13px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 750px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 16px 5%;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ StudyFlow</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tasks">My Tasks</a>
+        <a href="#progress">Progress</a>
+        <button class="theme-btn" id="themeBtn">
+            🌙 Theme
+        </button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero" id="home">
+        <h1 id="greeting">Welcome to StudyFlow! 👋</h1>
+        <p>
+            Organize your studies, manage your daily tasks,
+            and achieve your academic goals.
+        </p>
+        <div class="date" id="currentDate"></div>
+    </section>
+
+    <h2 class="section-title">Your Dashboard</h2>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Tasks</p>
+            <h2 id="totalTasks">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Completed Tasks</p>
+            <h2 id="completedTasks">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending Tasks</p>
+            <h2 id="pendingTasks">0</h2>
+        </div>
+    </section>
+
+    <section class="workspace">
+
+        <div class="panel" id="tasks">
+            <h2>📚 My Study Tasks</h2>
+
+            <form id="taskForm" novalidate>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                    maxlength="80"
+                    required
+                >
+
+                <select id="priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <input type="date" id="taskDate" required>
+
+                <p id="message" role="alert"></p>
+
+                <button class="primary-btn" type="submit">
+                    + Add New Task
+                </button>
+            </form>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+                <button class="filter-btn" data-filter="pending">
+                    Pending
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    Completed
+                </button>
+            </div>
+
+            <div id="taskList"></div>
+        </div>
+
+        <div class="panel" id="progress">
+            <h2>🎯 Your Progress</h2>
+
+            <p>Overall task completion</p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <h2 id="percentage">0%</h2>
+            <p id="progressText">Start adding your study tasks!</p>
+
+            <hr style="margin:25px 0; opacity:.15">
+
+            <h3>💡 Study Tip</h3>
+
+            <p style="color:var(--muted); line-height:1.8; margin-top:12px">
+                Break large assignments into smaller tasks.
+                Stay consistent, take short breaks, and
+                celebrate every achievement!
+            </p>
+
+            <button class="primary-btn"
+                style="margin-top:25px"
+                onclick="showMotivation()">
+                Get Motivation ✨
+            </button>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 StudyFlow | Student Productivity Hub</p>
+    <p style="margin-top:8px">
+        Designed with HTML, CSS & JavaScript
+    </p>
+</footer>
+
+<script>
+
+// DOM ELEMENTS
+const taskForm = document.getElementById("taskForm");
+const taskInput = document.getElementById("taskInput");
+const taskDate = document.getElementById("taskDate");
+const priority = document.getElementById("priority");
+const taskList = document.getElementById("taskList");
+const message = document.getElementById("message");
+
+// BOM: Browser local storage
+let tasks = JSON.parse(localStorage.getItem("studyTasks")) || [];
+let currentFilter = "all";
+
+// Display current date
+const today = new Date();
+
+document.getElementById("currentDate").textContent =
+    today.toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+// Time-based greeting
+const hour = today.getHours();
+
+let greeting = "Good evening";
+
+if (hour < 12) {
+    greeting = "Good morning";
+} else if (hour < 18) {
+    greeting = "Good afternoon";
+}
+
+document.getElementById("greeting").textContent =
+    greeting + "! Welcome to StudyFlow 👋";
+
+// Set minimum task date to today
+taskDate.min = today.toLocaleDateString("en-CA");
+taskDate.value = today.toLocaleDateString("en-CA");
+
+// Save tasks to local storage
+function saveTasks() {
+    localStorage.setItem("studyTasks", JSON.stringify(tasks));
+}
+
+// Add task event
+taskForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = taskInput.value.trim();
+    const date = taskDate.value;
+
+    // Form validation
+    if (name.length < 3) {
+        message.textContent =
+            "Task name must contain at least 3 characters.";
+        taskInput.focus();
+        return;
+    }
+
+    if (!date || date < taskDate.min) {
+        message.textContent =
+            "Please select a valid date (today or later).";
+        return;
+    }
+
+    message.textContent = "";
+
+    const newTask = {
+        id: Date.now(),
+        name: name,
+        date: date,
+        priority: priority.value,
+        completed: false
+    };
+
+    tasks.push(newTask);
+
+    saveTasks();
+    taskForm.reset();
+
+    taskDate.value = today.toLocaleDateString("en-CA");
+
+    renderTasks();
+
+    // BOM: Browser alert
+    alert("Your task has been added successfully! 🎉");
+
+});
+
+// Display tasks
+function renderTasks() {
+
+    taskList.innerHTML = "";
+
+    let filteredTasks = tasks.filter(task => {
+
+        if (currentFilter === "pending") {
+            return !task.completed;
+        }
+
+        if (currentFilter === "completed") {
+            return task.completed;
+        }
+
+        return true;
+    });
+
+    if (filteredTasks.length === 0) {
+        taskList.innerHTML =
+            '<div class="empty">No tasks found. Add a new task!</div>';
+    }
+
+    filteredTasks.forEach(task => {
+
+        const taskElement = document.createElement("div");
+
+        taskElement.className =
+            "task" + (task.completed ? " completed" : "");
+
+        const info = document.createElement("div");
+        info.className = "task-info";
+
+        const title = document.createElement("strong");
+        title.textContent = task.name;
+
+        const details = document.createElement("small");
+        details.textContent =
+            task.priority + " Priority • Due: " + task.date;
+
+        info.append(title, details);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const doneButton = document.createElement("button");
+        doneButton.className = "done-btn";
+        doneButton.textContent = task.completed ? "↩" : "✓";
+        doneButton.title = task.completed
+            ? "Mark as pending"
+            : "Mark as completed";
+
+        doneButton.addEventListener("click", () => {
+            toggleTask(task.id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "✕";
+        deleteButton.title = "Delete task";
+
+        deleteButton.addEventListener("click", () => {
+            deleteTask(task.id);
+        });
+
+        actions.append(doneButton, deleteButton);
+
+        taskElement.append(info, actions);
+
+        taskList.appendChild(taskElement);
+
+    });
+
+    updateDashboard();
+}
+
+// Complete or undo a task
+function toggleTask(id) {
+
+    tasks = tasks.map(task => {
+
+        if (task.id === id) {
+            return {
+                ...task,
+                completed: !task.completed
+            };
+        }
+
+        return task;
+    });
+
+    saveTasks();
+    renderTasks();
+}
+
+// Delete task
+function deleteTask(id) {
+
+    if (confirm("Are you sure you want to delete this task?")) {
+
+        tasks = tasks.filter(task => task.id !== id);
+
+        saveTasks();
+        renderTasks();
+
+    }
+}
+
+// Update statistics
+function updateDashboard() {
+
+    const total = tasks.length;
+
+    const completed =
+        tasks.filter(task => task.completed).length;
+
+    const pending = total - completed;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("totalTasks").textContent = total;
+
+    document.getElementById("completedTasks").textContent =
+        completed;
+
+    document.getElementById("pendingTasks").textContent =
+        pending;
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        total === 0
+        ? "Start adding your study tasks!"
+        : percentage === 100
+        ? "Amazing! All tasks completed! 🏆"
+        : completed + " out of " + total + " tasks completed.";
+}
+
+// Filter buttons
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".filter-btn")
+            .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        currentFilter = this.dataset.filter;
+
+        renderTasks();
+
+    });
+
+});
+
+// Dark / Light mode
+document.getElementById("themeBtn")
+    .addEventListener("click", function() {
+
+        document.body.classList.toggle("dark");
+
+        const isDark =
+            document.body.classList.contains("dark");
+
+        this.textContent = isDark ? "☀️ Theme" : "🌙 Theme";
+
+        localStorage.setItem("studyTheme",
+            isDark ? "dark" : "light");
+
+    });
+
+// Restore saved theme
+if (localStorage.getItem("studyTheme") === "dark") {
+
+    document.body.classList.add("dark");
+
+    document.getElementById("themeBtn").textContent =
+        "☀️ Theme";
+}
+
+// Motivation button
+function showMotivation() {
+
+    const quotes = [
+        "Believe in yourself. You are capable of amazing things! 🌟",
+        "Small progress is still progress. Keep going! 💪",
+        "Your future is created by what you do today! 🚀",
+        "Dream big, work hard, and stay focused! 🎯",
+        "Success starts with a single step! ✨"
+    ];
+
+    const randomQuote =
+        quotes[Math.floor(Math.random() * quotes.length)];
+
+    alert(randomQuote);
+}
+
+renderTasks();
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyFlow | Student Productivity Hub</title>
+
+<style>
+:root {
+    --bg: #f4f5fb;
+    --card: #ffffff;
+    --text: #20243a;
+    --muted: #777d91;
+    --primary: #7057e8;
+    --border: #e8e8f0;
+}
+
+body.dark {
+    --bg: #171827;
+    --card: #24263a;
+    --text: #f5f5ff;
+    --muted: #a7a9bd;
+    --border: #373950;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s, color .3s;
+    min-height: 100vh;
+}
+
+header {
+    background: var(--card);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.theme-btn {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #7057e8, #a276ef);
+    color: white;
+    border-radius: 18px;
+    padding: 35px;
+    margin-bottom: 28px;
+    animation: appear .7s ease;
+}
+
+.hero h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    opacity: .9;
+    line-height: 1.6;
+}
+
+.date {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.section-title {
+    margin: 28px 0 16px;
+    font-size: 21px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #00000010;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: var(--primary);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #7057e820;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--bg);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    animation: appear .3s ease;
+}
+
+.task-info {
+    overflow-wrap: anywhere;
+}
+
+.task-info small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.task.completed .task-info strong {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.done-btn {
+    background: #dcfce7;
+    color: #168044;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #d12d42;
+}
+
+.progress {
+    height: 12px;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #7057e8, #a276ef);
+    transition: width .5s;
+}
+
+#progressText {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#message {
+    color: #e05252;
+    font-size: 13px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 750px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 16px 5%;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ StudyFlow</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tasks">My Tasks</a>
+        <a href="#progress">Progress</a>
+        <button class="theme-btn" id="themeBtn">
+            🌙 Theme
+        </button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero" id="home">
+        <h1 id="greeting">Welcome to StudyFlow! 👋</h1>
+        <p>
+            Organize your studies, manage your daily tasks,
+            and achieve your academic goals.
+        </p>
+        <div class="date" id="currentDate"></div>
+    </section>
+
+    <h2 class="section-title">Your Dashboard</h2>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Tasks</p>
+            <h2 id="totalTasks">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Completed Tasks</p>
+            <h2 id="completedTasks">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending Tasks</p>
+            <h2 id="pendingTasks">0</h2>
+        </div>
+    </section>
+
+    <section class="workspace">
+
+        <div class="panel" id="tasks">
+            <h2>📚 My Study Tasks</h2>
+
+            <form id="taskForm" novalidate>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                    maxlength="80"
+                    required
+                >
+
+                <select id="priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <input type="date" id="taskDate" required>
+
+                <p id="message" role="alert"></p>
+
+                <button class="primary-btn" type="submit">
+                    + Add New Task
+                </button>
+            </form>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+                <button class="filter-btn" data-filter="pending">
+                    Pending
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    Completed
+                </button>
+            </div>
+
+            <div id="taskList"></div>
+        </div>
+
+        <div class="panel" id="progress">
+            <h2>🎯 Your Progress</h2>
+
+            <p>Overall task completion</p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <h2 id="percentage">0%</h2>
+            <p id="progressText">Start adding your study tasks!</p>
+
+            <hr style="margin:25px 0; opacity:.15">
+
+            <h3>💡 Study Tip</h3>
+
+            <p style="color:var(--muted); line-height:1.8; margin-top:12px">
+                Break large assignments into smaller tasks.
+                Stay consistent, take short breaks, and
+                celebrate every achievement!
+            </p>
+
+            <button class="primary-btn"
+                style="margin-top:25px"
+                onclick="showMotivation()">
+                Get Motivation ✨
+            </button>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 StudyFlow | Student Productivity Hub</p>
+    <p style="margin-top:8px">
+        Designed with HTML, CSS & JavaScript
+    </p>
+</footer>
+
+<script>
+
+// DOM ELEMENTS
+const taskForm = document.getElementById("taskForm");
+const taskInput = document.getElementById("taskInput");
+const taskDate = document.getElementById("taskDate");
+const priority = document.getElementById("priority");
+const taskList = document.getElementById("taskList");
+const message = document.getElementById("message");
+
+// BOM: Browser local storage
+let tasks = JSON.parse(localStorage.getItem("studyTasks")) || [];
+let currentFilter = "all";
+
+// Display current date
+const today = new Date();
+
+document.getElementById("currentDate").textContent =
+    today.toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+// Time-based greeting
+const hour = today.getHours();
+
+let greeting = "Good evening";
+
+if (hour < 12) {
+    greeting = "Good morning";
+} else if (hour < 18) {
+    greeting = "Good afternoon";
+}
+
+document.getElementById("greeting").textContent =
+    greeting + "! Welcome to StudyFlow 👋";
+
+// Set minimum task date to today
+taskDate.min = today.toLocaleDateString("en-CA");
+taskDate.value = today.toLocaleDateString("en-CA");
+
+// Save tasks to local storage
+function saveTasks() {
+    localStorage.setItem("studyTasks", JSON.stringify(tasks));
+}
+
+// Add task event
+taskForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = taskInput.value.trim();
+    const date = taskDate.value;
+
+    // Form validation
+    if (name.length < 3) {
+        message.textContent =
+            "Task name must contain at least 3 characters.";
+        taskInput.focus();
+        return;
+    }
+
+    if (!date || date < taskDate.min) {
+        message.textContent =
+            "Please select a valid date (today or later).";
+        return;
+    }
+
+    message.textContent = "";
+
+    const newTask = {
+        id: Date.now(),
+        name: name,
+        date: date,
+        priority: priority.value,
+        completed: false
+    };
+
+    tasks.push(newTask);
+
+    saveTasks();
+    taskForm.reset();
+
+    taskDate.value = today.toLocaleDateString("en-CA");
+
+    renderTasks();
+
+    // BOM: Browser alert
+    alert("Your task has been added successfully! 🎉");
+
+});
+
+// Display tasks
+function renderTasks() {
+
+    taskList.innerHTML = "";
+
+    let filteredTasks = tasks.filter(task => {
+
+        if (currentFilter === "pending") {
+            return !task.completed;
+        }
+
+        if (currentFilter === "completed") {
+            return task.completed;
+        }
+
+        return true;
+    });
+
+    if (filteredTasks.length === 0) {
+        taskList.innerHTML =
+            '<div class="empty">No tasks found. Add a new task!</div>';
+    }
+
+    filteredTasks.forEach(task => {
+
+        const taskElement = document.createElement("div");
+
+        taskElement.className =
+            "task" + (task.completed ? " completed" : "");
+
+        const info = document.createElement("div");
+        info.className = "task-info";
+
+        const title = document.createElement("strong");
+        title.textContent = task.name;
+
+        const details = document.createElement("small");
+        details.textContent =
+            task.priority + " Priority • Due: " + task.date;
+
+        info.append(title, details);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const doneButton = document.createElement("button");
+        doneButton.className = "done-btn";
+        doneButton.textContent = task.completed ? "↩" : "✓";
+        doneButton.title = task.completed
+            ? "Mark as pending"
+            : "Mark as completed";
+
+        doneButton.addEventListener("click", () => {
+            toggleTask(task.id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "✕";
+        deleteButton.title = "Delete task";
+
+        deleteButton.addEventListener("click", () => {
+            deleteTask(task.id);
+        });
+
+        actions.append(doneButton, deleteButton);
+
+        taskElement.append(info, actions);
+
+        taskList.appendChild(taskElement);
+
+    });
+
+    updateDashboard();
+}
+
+// Complete or undo a task
+function toggleTask(id) {
+
+    tasks = tasks.map(task => {
+
+        if (task.id === id) {
+            return {
+                ...task,
+                completed: !task.completed
+            };
+        }
+
+        return task;
+    });
+
+    saveTasks();
+    renderTasks();
+}
+
+// Delete task
+function deleteTask(id) {
+
+    if (confirm("Are you sure you want to delete this task?")) {
+
+        tasks = tasks.filter(task => task.id !== id);
+
+        saveTasks();
+        renderTasks();
+
+    }
+}
+
+// Update statistics
+function updateDashboard() {
+
+    const total = tasks.length;
+
+    const completed =
+        tasks.filter(task => task.completed).length;
+
+    const pending = total - completed;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("totalTasks").textContent = total;
+
+    document.getElementById("completedTasks").textContent =
+        completed;
+
+    document.getElementById("pendingTasks").textContent =
+        pending;
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        total === 0
+        ? "Start adding your study tasks!"
+        : percentage === 100
+        ? "Amazing! All tasks completed! 🏆"
+        : completed + " out of " + total + " tasks completed.";
+}
+
+// Filter buttons
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".filter-btn")
+            .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        currentFilter = this.dataset.filter;
+
+        renderTasks();
+
+    });
+
+});
+
+// Dark / Light mode
+document.getElementById("themeBtn")
+    .addEventListener("click", function() {
+
+        document.body.classList.toggle("dark");
+
+        const isDark =
+            document.body.classList.contains("dark");
+
+        this.textContent = isDark ? "☀️ Theme" : "🌙 Theme";
+
+        localStorage.setItem("studyTheme",
+            isDark ? "dark" : "light");
+
+    });
+
+// Restore saved theme
+if (localStorage.getItem("studyTheme") === "dark") {
+
+    document.body.classList.add("dark");
+
+    document.getElementById("themeBtn").textContent =
+        "☀️ Theme";
+}
+
+// Motivation button
+function showMotivation() {
+
+    const quotes = [
+        "Believe in yourself. You are capable of amazing things! 🌟",
+        "Small progress is still progress. Keep going! 💪",
+        "Your future is created by what you do today! 🚀",
+        "Dream big, work hard, and stay focused! 🎯",
+        "Success starts with a single step! ✨"
+    ];
+
+    const randomQuote =
+        quotes[Math.floor(Math.random() * quotes.length)];
+
+    alert(randomQuote);
+}
+
+// Initial rendering
+renderTasks();
+
+</script>
+
+</body>
+</html>
